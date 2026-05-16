@@ -1,0 +1,127 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-body text-frost-950 bg-snow antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center gap-2 bg-ice-gradient text-white font-display font-semibold px-7 py-3.5 rounded-2xl shadow-ice transition-all duration-300 hover:shadow-lg hover:-translate-y-0.5 hover:brightness-110 active:scale-95;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center gap-2 border-2 border-ice-400 text-ice-600 font-display font-semibold px-7 py-3.5 rounded-2xl transition-all duration-300 hover:bg-ice-50 hover:-translate-y-0.5 active:scale-95;
+  }
+
+  .section-title {
+    @apply font-display font-bold text-3xl md:text-4xl text-frost-950 leading-tight;
+  }
+
+  .section-subtitle {
+    @apply font-body text-frost-600 text-lg leading-relaxed;
+  }
+
+  .card-glass {
+    @apply bg-white/80 backdrop-blur-sm border border-ice-100 rounded-3xl shadow-card;
+  }
+
+  .nav-link {
+    @apply font-display font-medium text-frost-700 hover:text-ice-500 transition-colors duration-200 relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-ice-400 after:transition-all after:duration-300 hover:after:w-full;
+  }
+
+  .service-card {
+    @apply card-glass p-7 hover:shadow-ice hover:-translate-y-2 transition-all duration-300 cursor-default;
+  }
+
+  .stat-item {
+    @apply flex flex-col items-center;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-ice-gradient;
+  }
+
+  .frost-panel {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+  }
+
+  .ice-divider {
+    @apply w-16 h-1 bg-ice-gradient rounded-full;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #e0f7ff;
+}
+::-webkit-scrollbar-thumb {
+  background: #0ab0ef;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #008ecc;
+}
+
+/* Particle snow effect */
+.snowflake {
+  position: fixed;
+  top: -10px;
+  z-index: 0;
+  pointer-events: none;
+  animation: snowfall linear infinite;
+  color: rgba(180, 230, 255, 0.6);
+  user-select: none;
+}
+
+@keyframes snowfall {
+  0%   { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+}
+
+/* Mobile menu transition */
+.mobile-menu-enter {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+}
+.mobile-menu-open {
+  max-height: 500px;
+  opacity: 1;
+  transition: max-height 0.4s ease, opacity 0.3s ease;
+}
+
+/* Portfolio hover */
+.portfolio-item:hover .portfolio-overlay {
+  opacity: 1;
+}
+
+/* Scroll progress bar */
+#scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #0ab0ef, #2dc7dc, #0ab0ef);
+  z-index: 9999;
+  transition: width 0.1s ease;
+}
